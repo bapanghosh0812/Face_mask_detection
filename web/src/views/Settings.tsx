@@ -2,7 +2,7 @@ import { Volume2 } from "lucide-preact";
 import { engineInfo, engineStatus } from "../engine/client";
 import { enableNotifications, speak } from "../lib/alerts";
 import { PERF, resetSettings, settings, update, type Performance, type Privacy, type VoiceLang } from "../lib/settings";
-import { serverConfig, toast } from "../lib/util";
+import { serverConfig, SOURCE_URL, toast } from "../lib/util";
 import { Range, Seg, Switch } from "../components/ui";
 
 function Row({ title, desc, children }: { title: string; desc?: string; children: preact.ComponentChildren }) {
@@ -128,6 +128,9 @@ export function Settings() {
           </Row>
           <Row title="Written AI reports" desc={cfg.ai_enabled ? `Using ${cfg.ai_model}.` : "Add an API key to the .env file and restart the server."}>
             <span class={`pill ${cfg.ai_enabled ? "ok" : ""}`}><i class="dot" />{cfg.ai_enabled ? "On" : "Off"}</span>
+          </Row>
+          <Row title="Made by Bapan Ghosh" desc="Open source under the MIT License.">
+            <a class="btn sm" href={SOURCE_URL} target="_blank" rel="noopener">Source code on GitHub</a>
           </Row>
           <div class="keys" aria-label="Keyboard shortcuts">
             <kbd>Space</kbd><span>Start or stop the camera</span>

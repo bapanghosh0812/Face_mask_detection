@@ -21,6 +21,8 @@ export function duration(s: number) {
 export const clockTime = (t: number) =>
   new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
 
+export const SOURCE_URL = "https://github.com/bapanghosh0812/Face_mask_detection";
+
 export const pct = (v: number | null | undefined) => (v === null || v === undefined ? "–" : `${Math.round(v)}%`);
 
 // ------------------------------------------------------------------ toasts

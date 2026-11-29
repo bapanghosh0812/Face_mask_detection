@@ -177,6 +177,7 @@ export function Live() {
           {isOn && <span class="pill num">{Math.round(fps.value)} fps</span>}
           {isOn && <span class="pill num">{Math.round(latency.value)} ms</span>}
         </div>
+        <button class="btn" onClick={() => go("kiosk")} title="Full-screen entrance display (K)"><DoorOpen size={18} />Entrance mode</button>
       </div>
 
       <div class="live-grid">
@@ -217,15 +218,15 @@ export function Live() {
               </select>
             )}
             <span class="spacer" />
-            <Seg<Privacy> label="Privacy blur" value={s.privacy} onChange={(v) => update({ privacy: v })} options={[
-              { value: "off", label: "No blur" }, { value: "unmasked", label: "Blur unmasked" }, { value: "all", label: "Blur all" },
+            <span class="seg-label" aria-hidden="true">Blur</span>
+            <Seg<Privacy> label="Blur faces" value={s.privacy} onChange={(v) => update({ privacy: v })} options={[
+              { value: "off", label: "Off" }, { value: "unmasked", label: "Unmasked", title: "Blur only people without a mask" }, { value: "all", label: "All", title: "Blur every face" },
             ]} />
             <button class={`btn icon${s.mirror ? " on" : ""}`} title="Mirror camera (M)" aria-label="Mirror camera" aria-pressed={s.mirror} onClick={() => update({ mirror: !s.mirror })}><FlipHorizontal2 size={18} /></button>
             <button class="btn icon" title="Save snapshot (S)" aria-label="Save snapshot" disabled={!isOn} onClick={() => pipeline.snapshot()}><Camera size={18} /></button>
             <button class={`btn icon${recording.value ? " on" : ""}`} title="Record clip (R)" aria-label={recording.value ? "Stop recording" : "Record clip"} disabled={!isOn} onClick={() => pipeline.toggleRecording()}><CircleDot size={18} color={recording.value ? "var(--nomask)" : undefined} /></button>
             <button class="btn icon" title="Reset session counts" aria-label="Reset session counts" disabled={!isOn} onClick={() => pipeline.resetSession()}><RotateCcw size={18} /></button>
             <button class="btn icon" title="Full screen (F)" aria-label="Full screen" onClick={() => stageRef.current?.requestFullscreen?.()}><Maximize size={18} /></button>
-            <button class="btn" onClick={() => go("kiosk")} title="Full-screen entrance display (K)"><DoorOpen size={18} />Entrance mode</button>
           </div>
           <input ref={fileInput} type="file" accept="video/*" hidden
             onChange={(e) => { const f = (e.target as HTMLInputElement).files?.[0]; if (f) pipeline.startFile(f); (e.target as HTMLInputElement).value = ""; }} />

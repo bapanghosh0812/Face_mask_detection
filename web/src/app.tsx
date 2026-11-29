@@ -1,8 +1,8 @@
 import { useEffect } from "preact/hooks";
-import { BarChart3, Images, Moon, ScanFace, Settings as Cog, Sun } from "lucide-preact";
+import { BarChart3, Code2, Images, Moon, ScanFace, Settings as Cog, Sun } from "lucide-preact";
 import { pipeline, running } from "./engine/pipeline";
 import { isDark, settings, update, type Privacy } from "./lib/settings";
-import { go, route, type Route } from "./lib/util";
+import { go, route, SOURCE_URL, type Route } from "./lib/util";
 import { Logo, Toasts } from "./components/ui";
 import { Live } from "./views/Live";
 import { Kiosk } from "./views/Kiosk";
@@ -59,6 +59,7 @@ export function App() {
           </a>
         ))}
         <div class="rail-foot">
+          <a class="btn icon ghost" href={SOURCE_URL} target="_blank" rel="noopener" aria-label="Source code on GitHub" title="Source code on GitHub"><Code2 size={19} /></a>
           <button class="btn icon ghost" aria-label={dark ? "Switch to day theme" : "Switch to night theme"} title={dark ? "Day theme" : "Night theme"} onClick={() => update({ theme: dark ? "light" : "dark" })}>
             {dark ? <Sun size={19} /> : <Moon size={19} />}
           </button>
