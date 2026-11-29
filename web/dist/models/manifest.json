@@ -1,0 +1,16 @@
+{
+  "detector": {
+    "file": "face_detector.onnx",
+    "name": "YuNet (OpenCV Zoo, MIT)",
+    "input": "BGR 0..255, NCHW, H/W multiple of 32"
+  },
+  "classifier": {
+    "file": "mask_classifier.onnx",
+    "name": "MaskGuard MobileNetV2",
+    "labels": ["mask", "no_mask"],
+    "input_size": 224,
+    "crop_margin": 0.3,
+    "input": "RGB 0..255, NHWC float32"
+  },
+  "version": "2.0.0"
+}

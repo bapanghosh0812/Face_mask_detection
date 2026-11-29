@@ -1,0 +1,9 @@
+# MaskGuard runtime (no TensorFlow needed)
+numpy>=1.26
+opencv-python>=4.9
+onnxruntime>=1.18
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+# optional: written AI reports in the Insights page (needs an API key in .env)
+anthropic>=0.40

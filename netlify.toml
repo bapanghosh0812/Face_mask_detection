@@ -1,0 +1,9 @@
+# Netlify build settings for the MaskGuard web app.
+# Headers (security, multi-threading, caching) live in web/public/_headers.
+[build]
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

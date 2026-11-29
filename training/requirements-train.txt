@@ -1,0 +1,6 @@
+# Only needed to train a new model (Google Colab already has these).
+tensorflow>=2.16
+h5py>=3.10
+onnx>=1.16
+matplotlib>=3.8
+scikit-learn>=1.4
